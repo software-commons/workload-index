@@ -1,0 +1,236 @@
+[
+  {
+    "operation": "accept-observed-demand",
+    "case": "positive",
+    "inputs": {
+      "id": "premise",
+      "task": "submit-r2",
+      "origin": "operational-log",
+      "window": "week-7",
+      "unit": "request",
+      "documented": true,
+      "hours": 84,
+      "count": 160
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "accept-observed-demand",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "task": "submit-r2",
+      "origin": "generator",
+      "window": "week-7",
+      "unit": "request",
+      "documented": true,
+      "hours": 84,
+      "count": 160
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "accept-observed-demand",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "task": "submit-r2",
+      "origin": "operational-log",
+      "window": "week-7",
+      "unit": "request",
+      "documented": true,
+      "hours": 168,
+      "count": 0
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "accept-observed-demand",
+    "case": "conflict",
+    "inputs": {
+      "id": "conflict",
+      "task": "submit-r2",
+      "origin": "operational-log",
+      "window": "week-7",
+      "unit": "request",
+      "documented": true,
+      "hours": 84,
+      "count": 160
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  },
+  {
+    "operation": "accept-observed-demand",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "task": "submit-r2",
+      "origin": "forecast",
+      "window": "week-7",
+      "unit": "request",
+      "documented": true,
+      "hours": 84,
+      "count": 160
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "accept-observed-demand",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "task": "submit-r2",
+      "origin": "operational-log",
+      "window": "week-7",
+      "unit": "request",
+      "documented": false,
+      "hours": 84,
+      "count": 160
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "accept-observed-demand",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "task": "submit-r2",
+      "origin": "operational-log",
+      "window": "week-7",
+      "unit": "request",
+      "documented": true,
+      "hours": 0,
+      "count": 160
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "accept-observed-demand",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "task": "submit-r2",
+      "origin": "operational-log",
+      "window": "week-7",
+      "unit": "request",
+      "documented": true,
+      "hours": 169,
+      "count": 160
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "accept-observed-demand",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "task": "submit-r2",
+      "origin": "operational-log",
+      "window": "week-7",
+      "unit": "request",
+      "documented": true,
+      "hours": 84,
+      "count": -1
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "accept-observed-demand",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "task": "submit-r2",
+      "origin": "operational-log",
+      "window": "week-7",
+      "unit": "request",
+      "documented": true,
+      "hours": 1,
+      "count": 0
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "accept-observed-demand",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "task": "submit-r1",
+      "origin": "operational-log",
+      "window": "week-7",
+      "unit": "request",
+      "documented": true,
+      "hours": 84,
+      "count": 160
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "accept-observed-demand",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "task": "submit-r2",
+      "origin": "operational-log",
+      "window": "week-6",
+      "unit": "request",
+      "documented": true,
+      "hours": 84,
+      "count": 160
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "accept-observed-demand",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "task": "submit-r2",
+      "origin": "operational-log",
+      "window": "week-7",
+      "unit": "session",
+      "documented": true,
+      "hours": 84,
+      "count": 160
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  }
+]

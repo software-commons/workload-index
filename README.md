@@ -4,7 +4,7 @@ Workload Index is intended to specify how much work, of what mix, must be handle
 
 ## Development status
 
-The [adoption proposal](ADOPTION.md) includes executable, synthetic examples for handle-peak, serve-mix. The charter below describes intended coverage. Research, protected adoption, qualification and distribution remain open.
+The [adoption proposal](ADOPTION.md) includes executable, synthetic examples for handle-peak, serve-mix, seasonal-surge, substantiate-service-level, accept-observed-demand. The charter below describes intended coverage. Research, protected adoption, qualification and distribution remain open.
 
 ## Purpose
 

@@ -19,6 +19,9 @@ Hold monthly count fixed while changing burst size. Compare peak windows, except
 
 - [handle-peak](fixtures/handle-peak/knowledge.json) — Capacity must cover both monthly items and the burst in the same duration and item unit. The conflict case disputes `burst`.
 - [serve-mix](fixtures/serve-mix/knowledge.json) — Check simultaneous users, exception handling slots and inclusive payload limit. The conflict case disputes `exceptions`.
+- [seasonal-surge](fixtures/seasonal-surge/knowledge.json) — Identify a surge within the designated half-open season at the fixed monthly volume. Compare counts over equal sampling intervals and reject peaks exceeding the total. The conflict case disputes `surge`.
+- [substantiate-service-level](fixtures/substantiate-service-level/knowledge.json) — Require both the minimum throughput and a measured latency percentile for the specified load. Missing percentile evidence prevents confirmation and leaves latency open. The conflict case disputes `maximumMs`.
+- [accept-observed-demand](fixtures/accept-observed-demand/knowledge.json) — Treat a demand count as observed only for an operational sample with a recorded source and a positive exposure in the specified window. A generator supplies a scenario. The conflict case disputes `origin`.
 
 The supported state models a premise inside a synthetic fixture only.
 Source is SHA-256 of the compact, sorted JSON array containing the records array

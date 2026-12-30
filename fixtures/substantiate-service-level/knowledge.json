@@ -1,0 +1,218 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "workload-index-fixture-substantiate-service-level",
+  "edition": "0.1.0",
+  "source": "095d3f683534f2522a1933b29b3c3694f036f4c4c8f21ada00577bba205b616f",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "Require both the minimum throughput and a measured latency percentile for the specified load. Missing percentile evidence prevents confirmation and leaves latency open.",
+    "limitations": [
+      "Synthetic assumptions only. No real subject or release."
+    ],
+    "exclusions": {
+      "certification": "No qualified evidence or peer releases."
+    }
+  },
+  "schema": {
+    "id": "workload-index/substantiate-service-level",
+    "edition": "0.1.0",
+    "fields": {
+      "load": "string",
+      "seconds": "integer",
+      "minimum": "integer",
+      "percentile": "integer",
+      "maximumMs": "integer"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "substantiate-service-level": {
+        "kind": "rule",
+        "explanation": "Require both the minimum throughput and a measured latency percentile for the specified load. Missing percentile evidence prevents confirmation and leaves latency open.",
+        "evidence": [
+          "fixture"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "load": "string",
+          "seconds": "integer",
+          "completed": "integer",
+          "percentile": "integer",
+          "measured": "boolean",
+          "latencyMs": "integer"
+        },
+        "expression": {
+          "all": [
+            {
+              "eq": [
+                {
+                  "field": "load"
+                },
+                {
+                  "input": "load"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "field": "seconds"
+                },
+                {
+                  "input": "seconds"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "field": "minimum"
+                },
+                {
+                  "input": "completed"
+                }
+              ]
+            },
+            {
+              "input": "measured"
+            },
+            {
+              "eq": [
+                {
+                  "field": "percentile"
+                },
+                {
+                  "input": "percentile"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "const": 0
+                },
+                {
+                  "input": "latencyMs"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "input": "latencyMs"
+                },
+                {
+                  "field": "maximumMs"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "fixture": {
+      "revision": "1",
+      "locator": "synthetic/substantiate-service-level/fixture",
+      "status": "supported"
+    },
+    "premise": {
+      "revision": "1",
+      "locator": "synthetic/substantiate-service-level/premise",
+      "status": "supported"
+    },
+    "conflict": {
+      "revision": "1",
+      "locator": "synthetic/substantiate-service-level/conflict",
+      "status": "conflicting"
+    }
+  },
+  "records": [
+    {
+      "id": "premise",
+      "label": "premise",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "load": {
+          "value": "month-end",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "seconds": {
+          "value": 60,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "minimum": {
+          "value": 120,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "percentile": {
+          "value": 95,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "maximumMs": {
+          "value": 500,
+          "evidence": [
+            "premise"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "label": "conflict",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "load": {
+          "value": "month-end",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "seconds": {
+          "value": 60,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "minimum": {
+          "value": 120,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "percentile": {
+          "value": 95,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "maximumMs": {
+          "value": 500,
+          "evidence": [
+            "conflict"
+          ]
+        }
+      }
+    }
+  ]
+}

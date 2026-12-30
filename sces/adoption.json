@@ -57,6 +57,67 @@
         "derived"
       ],
       "targeted_review": true
+    },
+    "seasonal-surge": {
+      "scope_dimensions": [
+        "profile",
+        "task",
+        "unit",
+        "window",
+        "month",
+        "monthly",
+        "start-day",
+        "end-day",
+        "minutes",
+        "surge"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
+    },
+    "substantiate-service-level": {
+      "scope_dimensions": [
+        "profile",
+        "task",
+        "unit",
+        "window",
+        "load",
+        "seconds",
+        "minimum",
+        "percentile",
+        "maximum-ms"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
+    },
+    "accept-observed-demand": {
+      "scope_dimensions": [
+        "profile",
+        "task",
+        "unit",
+        "window",
+        "origin",
+        "maximum-hours"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
     }
   }
 }

@@ -1,0 +1,210 @@
+[
+  {
+    "operation": "seasonal-surge",
+    "case": "positive",
+    "inputs": {
+      "id": "premise",
+      "month": "m4",
+      "monthly": 3000,
+      "day": 26,
+      "minutes": 60,
+      "arrivals": 240
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "seasonal-surge",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "month": "m4",
+      "monthly": 3000,
+      "day": 26,
+      "minutes": 60,
+      "arrivals": 5
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "seasonal-surge",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "month": "m4",
+      "monthly": 3000,
+      "day": 20,
+      "minutes": 60,
+      "arrivals": 180
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "seasonal-surge",
+    "case": "conflict",
+    "inputs": {
+      "id": "conflict",
+      "month": "m4",
+      "monthly": 3000,
+      "day": 26,
+      "minutes": 60,
+      "arrivals": 240
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  },
+  {
+    "operation": "seasonal-surge",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "month": "m4",
+      "monthly": 3000,
+      "day": 19,
+      "minutes": 60,
+      "arrivals": 240
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "seasonal-surge",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "month": "m4",
+      "monthly": 3000,
+      "day": 29,
+      "minutes": 60,
+      "arrivals": 240
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "seasonal-surge",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "month": "m4",
+      "monthly": 3000,
+      "day": 30,
+      "minutes": 60,
+      "arrivals": 240
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "seasonal-surge",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "month": "m3",
+      "monthly": 3000,
+      "day": 26,
+      "minutes": 60,
+      "arrivals": 240
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "seasonal-surge",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "month": "m4",
+      "monthly": 3000,
+      "day": 26,
+      "minutes": 30,
+      "arrivals": 240
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "seasonal-surge",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "month": "m4",
+      "monthly": 3001,
+      "day": 26,
+      "minutes": 60,
+      "arrivals": 240
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "seasonal-surge",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "month": "m4",
+      "monthly": 3000,
+      "day": 26,
+      "minutes": 60,
+      "arrivals": 179
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "seasonal-surge",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "month": "m4",
+      "monthly": 3000,
+      "day": 26,
+      "minutes": 60,
+      "arrivals": 3000
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "seasonal-surge",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "month": "m4",
+      "monthly": 3000,
+      "day": 26,
+      "minutes": 60,
+      "arrivals": 3001
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  }
+]

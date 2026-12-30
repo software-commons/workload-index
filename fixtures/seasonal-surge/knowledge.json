@@ -1,0 +1,237 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "workload-index-fixture-seasonal-surge",
+  "edition": "0.1.0",
+  "source": "4cb8075fdf55f75d155f950cbd8483c55d542ab06dd5a268a87bbd35bbbb93c5",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "Identify a surge within the designated half-open season at the fixed monthly volume. Compare counts over equal sampling intervals and reject peaks exceeding the total.",
+    "limitations": [
+      "Synthetic assumptions only. No real subject or release."
+    ],
+    "exclusions": {
+      "certification": "No qualified evidence or peer releases."
+    }
+  },
+  "schema": {
+    "id": "workload-index/seasonal-surge",
+    "edition": "0.1.0",
+    "fields": {
+      "month": "string",
+      "monthly": "integer",
+      "startDay": "integer",
+      "endDay": "integer",
+      "minutes": "integer",
+      "surge": "integer"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "seasonal-surge": {
+        "kind": "rule",
+        "explanation": "Identify a surge within the designated half-open season at the fixed monthly volume. Compare counts over equal sampling intervals and reject peaks exceeding the total.",
+        "evidence": [
+          "fixture"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "month": "string",
+          "monthly": "integer",
+          "day": "integer",
+          "minutes": "integer",
+          "arrivals": "integer"
+        },
+        "expression": {
+          "all": [
+            {
+              "eq": [
+                {
+                  "field": "month"
+                },
+                {
+                  "input": "month"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "field": "monthly"
+                },
+                {
+                  "input": "monthly"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "field": "minutes"
+                },
+                {
+                  "input": "minutes"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "field": "startDay"
+                },
+                {
+                  "input": "day"
+                }
+              ]
+            },
+            {
+              "lt": [
+                {
+                  "input": "day"
+                },
+                {
+                  "field": "endDay"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "field": "surge"
+                },
+                {
+                  "input": "arrivals"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "input": "arrivals"
+                },
+                {
+                  "input": "monthly"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "fixture": {
+      "revision": "1",
+      "locator": "synthetic/seasonal-surge/fixture",
+      "status": "supported"
+    },
+    "premise": {
+      "revision": "1",
+      "locator": "synthetic/seasonal-surge/premise",
+      "status": "supported"
+    },
+    "conflict": {
+      "revision": "1",
+      "locator": "synthetic/seasonal-surge/conflict",
+      "status": "conflicting"
+    }
+  },
+  "records": [
+    {
+      "id": "premise",
+      "label": "premise",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "month": {
+          "value": "m4",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "monthly": {
+          "value": 3000,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "startDay": {
+          "value": 20,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "endDay": {
+          "value": 30,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "minutes": {
+          "value": 60,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "surge": {
+          "value": 180,
+          "evidence": [
+            "premise"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "label": "conflict",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "month": {
+          "value": "m4",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "monthly": {
+          "value": 3000,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "startDay": {
+          "value": 20,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "endDay": {
+          "value": 30,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "minutes": {
+          "value": 60,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "surge": {
+          "value": 180,
+          "evidence": [
+            "conflict"
+          ]
+        }
+      }
+    }
+  ]
+}
