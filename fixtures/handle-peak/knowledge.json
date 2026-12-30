@@ -1,0 +1,180 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "workload-index-fixture-handle-peak",
+  "edition": "0.1.0",
+  "source": "f356450b545e631c32bb6929ebcec58deea6e43e78d4762ec4c3f8ea58c44855",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "Capacity must cover both monthly items and the burst in the same duration and item unit.",
+    "limitations": [
+      "Synthetic assumptions only. No real subject or release."
+    ],
+    "exclusions": {
+      "certification": "No qualified evidence or peer releases."
+    }
+  },
+  "schema": {
+    "id": "workload-index/handle-peak",
+    "edition": "0.1.0",
+    "fields": {
+      "unit": "string",
+      "monthly": "integer",
+      "burst": "integer",
+      "seconds": "integer"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "handle-peak": {
+        "kind": "rule",
+        "explanation": "Capacity must cover both monthly items and the burst in the same duration and item unit.",
+        "evidence": [
+          "fixture"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "unit": "string",
+          "monthly": "integer",
+          "burst": "integer",
+          "seconds": "integer"
+        },
+        "expression": {
+          "all": [
+            {
+              "eq": [
+                {
+                  "input": "unit"
+                },
+                {
+                  "field": "unit"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "field": "monthly"
+                },
+                {
+                  "input": "monthly"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "field": "burst"
+                },
+                {
+                  "input": "burst"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "seconds"
+                },
+                {
+                  "field": "seconds"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "fixture": {
+      "revision": "1",
+      "locator": "synthetic/handle-peak/fixture",
+      "status": "supported"
+    },
+    "premise": {
+      "revision": "1",
+      "locator": "synthetic/handle-peak/premise",
+      "status": "supported"
+    },
+    "conflict": {
+      "revision": "1",
+      "locator": "synthetic/handle-peak/conflict",
+      "status": "conflicting"
+    }
+  },
+  "records": [
+    {
+      "id": "premise",
+      "label": "premise",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "unit": {
+          "value": "invoice",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "monthly": {
+          "value": 12000,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "burst": {
+          "value": 90,
+          "evidence": [
+            "premise"
+          ]
+        },
+        "seconds": {
+          "value": 60,
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "label": "conflict",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "unit": {
+          "value": "invoice",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "monthly": {
+          "value": 12000,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "burst": {
+          "value": 90,
+          "evidence": [
+            "conflict"
+          ]
+        },
+        "seconds": {
+          "value": 60,
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    }
+  ]
+}

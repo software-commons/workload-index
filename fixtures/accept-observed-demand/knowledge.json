@@ -1,0 +1,229 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "workload-index-fixture-accept-observed-demand",
+  "edition": "0.1.0",
+  "source": "b61f53b870cc6ac51f829bb1ae5413127aaad7da2c3ad0369e2626cf9af58f8f",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "Treat a demand count as observed only for an operational sample with a recorded source and a positive exposure in the specified window. A generator supplies a scenario.",
+    "limitations": [
+      "Synthetic assumptions only. No real subject or release."
+    ],
+    "exclusions": {
+      "certification": "No qualified evidence or peer releases."
+    }
+  },
+  "schema": {
+    "id": "workload-index/accept-observed-demand",
+    "edition": "0.1.0",
+    "fields": {
+      "task": "string",
+      "origin": "string",
+      "window": "string",
+      "unit": "string",
+      "maximumHours": "integer"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "accept-observed-demand": {
+        "kind": "rule",
+        "explanation": "Treat a demand count as observed only for an operational sample with a recorded source and a positive exposure in the specified window. A generator supplies a scenario.",
+        "evidence": [
+          "fixture"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "task": "string",
+          "origin": "string",
+          "window": "string",
+          "unit": "string",
+          "documented": "boolean",
+          "hours": "integer",
+          "count": "integer"
+        },
+        "expression": {
+          "all": [
+            {
+              "eq": [
+                {
+                  "field": "task"
+                },
+                {
+                  "input": "task"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "field": "origin"
+                },
+                {
+                  "input": "origin"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "field": "unit"
+                },
+                {
+                  "input": "unit"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "field": "window"
+                },
+                {
+                  "input": "window"
+                }
+              ]
+            },
+            {
+              "input": "documented"
+            },
+            {
+              "lte": [
+                {
+                  "const": 1
+                },
+                {
+                  "input": "hours"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "input": "hours"
+                },
+                {
+                  "field": "maximumHours"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "const": 0
+                },
+                {
+                  "input": "count"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "fixture": {
+      "revision": "1",
+      "locator": "synthetic/accept-observed-demand/fixture",
+      "status": "supported"
+    },
+    "premise": {
+      "revision": "1",
+      "locator": "synthetic/accept-observed-demand/premise",
+      "status": "supported"
+    },
+    "conflict": {
+      "revision": "1",
+      "locator": "synthetic/accept-observed-demand/conflict",
+      "status": "conflicting"
+    }
+  },
+  "records": [
+    {
+      "id": "premise",
+      "label": "premise",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "task": {
+          "value": "submit-r2",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "origin": {
+          "value": "operational-log",
+          "evidence": [
+            "premise"
+          ]
+        },
+        "window": {
+          "value": "week-7",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "unit": {
+          "value": "request",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "maximumHours": {
+          "value": 168,
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "label": "conflict",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "task": {
+          "value": "submit-r2",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "origin": {
+          "value": "operational-log",
+          "evidence": [
+            "conflict"
+          ]
+        },
+        "window": {
+          "value": "week-7",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "unit": {
+          "value": "request",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "maximumHours": {
+          "value": 168,
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    }
+  ]
+}

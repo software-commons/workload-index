@@ -4,7 +4,7 @@ Workload Index is intended to specify how much work, of what mix, must be handle
 
 ## Development status
 
-This repository is in preparation for development. The descriptions and examples below describe intended scope; they do not assert that a dataset, implementation, research result, qualification process, or release exists.
+The [adoption proposal](ADOPTION.md) includes executable, synthetic examples for handle-peak, serve-mix, seasonal-surge, substantiate-service-level, accept-observed-demand. The charter below describes intended coverage. Research, protected adoption, qualification and distribution remain open.
 
 ## Purpose
 

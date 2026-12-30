@@ -1,0 +1,123 @@
+{
+  "policy": "SCES-1.0",
+  "policy_sha256": "14da3f31f697ab828d4a4560f060dbe511861020db54bea7bc531e20ea0855ce",
+  "repository": "software-commons/workload-index",
+  "mode": "index",
+  "predicates": {
+    "identity": {
+      "scope_dimensions": [
+        "profile",
+        "task",
+        "unit",
+        "window"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
+    },
+    "handle-peak": {
+      "scope_dimensions": [
+        "profile",
+        "task",
+        "unit",
+        "window",
+        "monthly",
+        "burst",
+        "seconds"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
+    },
+    "serve-mix": {
+      "scope_dimensions": [
+        "profile",
+        "task",
+        "unit",
+        "window",
+        "users",
+        "exceptions",
+        "bytes"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
+    },
+    "seasonal-surge": {
+      "scope_dimensions": [
+        "profile",
+        "task",
+        "unit",
+        "window",
+        "month",
+        "monthly",
+        "start-day",
+        "end-day",
+        "minutes",
+        "surge"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
+    },
+    "substantiate-service-level": {
+      "scope_dimensions": [
+        "profile",
+        "task",
+        "unit",
+        "window",
+        "load",
+        "seconds",
+        "minimum",
+        "percentile",
+        "maximum-ms"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
+    },
+    "accept-observed-demand": {
+      "scope_dimensions": [
+        "profile",
+        "task",
+        "unit",
+        "window",
+        "origin",
+        "maximum-hours"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
+    }
+  }
+}

@@ -1,0 +1,206 @@
+[
+  {
+    "operation": "substantiate-service-level",
+    "case": "positive",
+    "inputs": {
+      "id": "premise",
+      "load": "month-end",
+      "seconds": 60,
+      "completed": 140,
+      "percentile": 95,
+      "measured": true,
+      "latencyMs": 460
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "substantiate-service-level",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "load": "month-end",
+      "seconds": 60,
+      "completed": 140,
+      "percentile": 95,
+      "measured": false,
+      "latencyMs": 460
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "substantiate-service-level",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "load": "month-end",
+      "seconds": 60,
+      "completed": 120,
+      "percentile": 95,
+      "measured": true,
+      "latencyMs": 500
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "substantiate-service-level",
+    "case": "conflict",
+    "inputs": {
+      "id": "conflict",
+      "load": "month-end",
+      "seconds": 60,
+      "completed": 140,
+      "percentile": 95,
+      "measured": true,
+      "latencyMs": 460
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  },
+  {
+    "operation": "substantiate-service-level",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "load": "month-end",
+      "seconds": 60,
+      "completed": 119,
+      "percentile": 95,
+      "measured": true,
+      "latencyMs": 460
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "substantiate-service-level",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "load": "month-end",
+      "seconds": 60,
+      "completed": 140,
+      "percentile": 50,
+      "measured": true,
+      "latencyMs": 460
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "substantiate-service-level",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "load": "month-end",
+      "seconds": 60,
+      "completed": 140,
+      "percentile": 95,
+      "measured": true,
+      "latencyMs": 501
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "substantiate-service-level",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "load": "month-end",
+      "seconds": 60,
+      "completed": 140,
+      "percentile": 95,
+      "measured": true,
+      "latencyMs": -1
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "substantiate-service-level",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "load": "month-end",
+      "seconds": 60,
+      "completed": 140,
+      "percentile": 95,
+      "measured": true,
+      "latencyMs": 0
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "substantiate-service-level",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "load": "month-end",
+      "seconds": 60,
+      "completed": 140,
+      "percentile": 95,
+      "measured": false,
+      "latencyMs": 0
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "substantiate-service-level",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "load": "off-peak",
+      "seconds": 60,
+      "completed": 140,
+      "percentile": 95,
+      "measured": true,
+      "latencyMs": 460
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "substantiate-service-level",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "load": "month-end",
+      "seconds": 120,
+      "completed": 140,
+      "percentile": 95,
+      "measured": true,
+      "latencyMs": 460
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  }
+]
