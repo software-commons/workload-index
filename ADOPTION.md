@@ -1,8 +1,8 @@
 # Workload Index review proposal
 
 The [charter](README.md) defines the scope. This first adoption has no predecessor selection.
-Terms for original material remain open. This proposal establishes no external facts
-or product qualification.
+See [NOTICE](NOTICE) for authorized original material and exclusions.
+This proposal establishes no external facts or product qualification.
 
 ## Protection and review
 
