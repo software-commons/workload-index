@@ -1,0 +1,156 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "workload-index-fixture-serve-mix",
+  "edition": "0.1.0",
+  "source": "9d500b1565d5c21546eea35e6ed6d521832af2b33a035b689f321277f2fbcb75",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "Check simultaneous users, exception handling slots and inclusive payload limit.",
+    "limitations": [
+      "Synthetic assumptions only. No real subject or release."
+    ],
+    "exclusions": {
+      "certification": "No qualified evidence or peer releases."
+    }
+  },
+  "schema": {
+    "id": "workload-index/serve-mix",
+    "edition": "0.1.0",
+    "fields": {
+      "users": "integer",
+      "exceptions": "integer",
+      "bytes": "integer"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "serve-mix": {
+        "kind": "rule",
+        "explanation": "Check simultaneous users, exception handling slots and inclusive payload limit.",
+        "evidence": [
+          "fixture"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "users": "integer",
+          "exceptions": "integer",
+          "bytes": "integer"
+        },
+        "expression": {
+          "all": [
+            {
+              "lte": [
+                {
+                  "field": "users"
+                },
+                {
+                  "input": "users"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "field": "exceptions"
+                },
+                {
+                  "input": "exceptions"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "field": "bytes"
+                },
+                {
+                  "input": "bytes"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "fixture": {
+      "revision": "1",
+      "locator": "synthetic/serve-mix/fixture",
+      "status": "supported"
+    },
+    "premise": {
+      "revision": "1",
+      "locator": "synthetic/serve-mix/premise",
+      "status": "supported"
+    },
+    "conflict": {
+      "revision": "1",
+      "locator": "synthetic/serve-mix/conflict",
+      "status": "conflicting"
+    }
+  },
+  "records": [
+    {
+      "id": "premise",
+      "label": "premise",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "users": {
+          "value": 8,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "exceptions": {
+          "value": 3,
+          "evidence": [
+            "premise"
+          ]
+        },
+        "bytes": {
+          "value": 4096,
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "label": "conflict",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "users": {
+          "value": 8,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "exceptions": {
+          "value": 3,
+          "evidence": [
+            "conflict"
+          ]
+        },
+        "bytes": {
+          "value": 4096,
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    }
+  ]
+}

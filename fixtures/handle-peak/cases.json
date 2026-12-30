@@ -1,0 +1,62 @@
+[
+  {
+    "operation": "handle-peak",
+    "case": "positive",
+    "inputs": {
+      "id": "premise",
+      "unit": "invoice",
+      "monthly": 15000,
+      "burst": 100,
+      "seconds": 60
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "handle-peak",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "unit": "invoice",
+      "monthly": 15000,
+      "burst": 89,
+      "seconds": 60
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "handle-peak",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "unit": "invoice",
+      "monthly": 12000,
+      "burst": 90,
+      "seconds": 60
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "handle-peak",
+    "case": "conflict",
+    "inputs": {
+      "id": "conflict",
+      "unit": "invoice",
+      "monthly": 15000,
+      "burst": 100,
+      "seconds": 60
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  }
+]

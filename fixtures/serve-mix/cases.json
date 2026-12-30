@@ -1,0 +1,58 @@
+[
+  {
+    "operation": "serve-mix",
+    "case": "positive",
+    "inputs": {
+      "id": "premise",
+      "users": 12,
+      "exceptions": 4,
+      "bytes": 8192
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "serve-mix",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "users": 12,
+      "exceptions": 2,
+      "bytes": 8192
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "serve-mix",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "users": 12,
+      "exceptions": 4,
+      "bytes": 4096
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "serve-mix",
+    "case": "conflict",
+    "inputs": {
+      "id": "conflict",
+      "users": 12,
+      "exceptions": 4,
+      "bytes": 8192
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  }
+]
