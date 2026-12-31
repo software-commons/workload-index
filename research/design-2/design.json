@@ -1,0 +1,112 @@
+{
+  "task": "workload-demand-001",
+  "design": 2,
+  "stage": "pre-source",
+  "predecessor": {
+    "design": 1,
+    "commit": "c10b067a7ca4c6f5e0b9bda4806d0d37febb6d99",
+    "discovery_sha256": "335e36235c8cbe8b05672ac975debb31091a25a6b07a11513f924508a1a82d55"
+  },
+  "scope": "One NYC 311 issuer hypothesis. Final public acceptance tests for synthetic web submissions of street light repair requests.",
+  "discovery_cutoff_exclusive": "2027-01-31T00:00:00Z",
+  "access_checks": [
+    "search", "metadata", "inspection", "extraction", "retention",
+    "transformation", "independent-access", "public-reuse"
+  ],
+  "search": {
+    "service": "Bing web",
+    "locale": "en-US",
+    "mode": "anonymous, clean session, US region, no personalization or extra filters",
+    "attempts_per_query": 1,
+    "pages_per_query": 4,
+    "positions_per_query": 20,
+    "order": "organic display order including repeats",
+    "additional": [
+      {"role": "web", "query": "site:nyc.gov \"311\" \"street light\" \"web\" \"test\""},
+      {"role": "repair", "query": "site:nyc.gov \"311\" \"streetlight\" \"repair\" \"testing\""},
+      {"role": "online", "query": "site:nyc.gov \"311\" \"street lighting\" \"online\" \"service request\""},
+      {"role": "procurement", "query": "site:nyc.gov \"311\" \"acceptance testing\" \"performance\" \"RFP\""},
+      {"role": "corrections", "query": "site:nyc.gov \"311\" \"amendment\" \"cancellation\" \"test\""}
+    ]
+  },
+  "fallback": {
+    "service": "web.run",
+    "operation": "search_query",
+    "response_length": "long",
+    "locale": null,
+    "provider": null,
+    "organic_rank": null,
+    "mode": "one literal alone, no recency or extra domain filter",
+    "trigger": ["unavailable", "partial"],
+    "attempts_per_query": 1,
+    "pages_per_query": 1,
+    "positions_per_query": 20,
+    "order": "delivered result order including repeats"
+  },
+  "catalog": {
+    "seed": "https://www.nyc.gov/",
+    "locale": "en-US",
+    "mode": "anonymous, first verified official catalog of each kind in navigation order",
+    "attempts_per_query": 1,
+    "pages_per_query": 2,
+    "positions_per_query": 20,
+    "order": "native display order including repeats",
+    "queries": [
+      {"role": "bid-notices", "query": "311"},
+      {"role": "service-catalog", "query": "street light"}
+    ]
+  },
+  "follow": {
+    "order": "breadth first, then route, position and document order",
+    "hops": 3,
+    "links_per_parent": 10,
+    "unique_followups": 60,
+    "seconds_per_request": 30,
+    "redirects_per_request": 2,
+    "classes": [
+      "issuer", "procurement", "suite", "contents", "annex", "test-pack",
+      "edition", "addendum", "erratum", "cancellation", "withdrawal", "supersession"
+    ]
+  },
+  "route_outcomes": {
+    "exhausted": "retain-positions",
+    "empty": "retain-empty-route",
+    "rank-limit": "record-tail-outside-sample",
+    "unexamined": "gap",
+    "unavailable": "gap",
+    "partial": "gap",
+    "blocked": "gap",
+    "truncated": "gap",
+    "ambiguous": "gap"
+  },
+  "edition": {
+    "hold_if": [
+      "material-route-gap", "competing-edition-unknown", "issuer-or-task-ambiguous",
+      "finality-unproven", "publication-day-unknown", "effective-period-unknown",
+      "cutoff-ambiguous", "correction-precedence-unresolved", "identity-tie",
+      "early-count-exposure", "rights-unresolved"
+    ],
+    "order_after_review": ["final-publication-utc-day-descending", "immutable-issuer-id-utf8-ascending"],
+    "none": "bounded-empty-only-after-complete-screen",
+    "incomplete_choice": "withhold-without-substitution",
+    "later_correction": "suspend-and-review"
+  },
+  "census": {
+    "schedule": ["suite_edition", "task_revision", "profile_revision", "utc_month"],
+    "binding_add": "service_objective_revision",
+    "interval_add": "interval",
+    "control_alias": {"objective_revision": "service_objective_revision"},
+    "interval_unit": "One exact source span within a binding, with integer minute endpoints [start,end).",
+    "pairing": "Every distinct ordinary by peak combination within each complete equal control group."
+  },
+  "schedule_checks": [
+    "authorized-public-aggregate-synthetic", "exact-schedule-identity",
+    "offered-at-ingress", "first-only-including-carry-in", "retries-and-replays-excluded",
+    "event-time", "uniform-utc-no-leap-seconds", "complete-explicit-minute-grid",
+    "no-loss-or-duplication", "publisher-total-reconciled"
+  ],
+  "windows": [
+    {"policy": "aligned", "width_minutes": 15, "step_minutes": 15},
+    {"policy": "rolling", "width_minutes": 15, "step_minutes": 1}
+  ]
+}
