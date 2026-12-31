@@ -1,0 +1,5 @@
+.gitattributes text eol=lf
+RESEARCH_TASK.md text eol=lf
+discovery.json text eol=lf
+peaks.py text eol=lf
+test_peaks.py text eol=lf
