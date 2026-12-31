@@ -1,0 +1,91 @@
+{
+  "task": "workload-demand-001",
+  "design": 1,
+  "stage": "pre-source",
+  "publication_cutoff_exclusive": "2026-12-31T00:00:00Z",
+  "question": "For fixed monthly first submissions, how would changing the schedule or allowing starts between quarter hours change the peak?",
+  "source_hypotheses": [
+    {
+      "role": "suite",
+      "status": "unexamined",
+      "query": "site:nyc.gov \"311\" \"load test\" \"service request\"",
+      "seek": "An issuing agency's final public acceptance test suite for synthetic web submissions of a street light repair request."
+    },
+    {
+      "role": "annex",
+      "status": "unexamined",
+      "query": "site:nyc.gov \"311\" \"service level\" \"peak\" \"test\"",
+      "seek": "The matching workload and service objective annexes, with task, counting rule, ordinary and peak schedules, clock and sampling method."
+    },
+    {
+      "role": "challenge",
+      "status": "unexamined",
+      "query": "site:nyc.gov \"311\" \"addendum\" \"testing\"",
+      "seek": "Amendments, corrections, cancellations, failed scenarios and alternate definitions for the same edition."
+    }
+  ],
+  "selection": {
+    "discovery": "Use each literal query once in the same public search service. Record service, locale, UTC time and the first 20 organic results per route, including all failures. Treat rankings as a bounded convenience sample. Follow official links to the suite, contents, annexes and correction history, recording every gap.",
+    "freeze": "From the union choose the latest dated final issuer edition explicitly covering that task before cutoff. Break same-day ties by ascending immutable issuer document ID. Stop on ambiguous identity, dates, correction precedence, terms or ties. Never replace an incomplete choice with a more favorable one.",
+    "census": "Enumerate every task variant, interval and objective in the selected suite and its matching annexes, including peak and off-peak. Keep missing members as unresolved. Count duplicate paths once per identity and preserve links. Record later corrections separately and suspend affected results.",
+    "denominator": ["task_revision", "profile_revision", "interval", "service_objective_revision"],
+    "pairing": "Compare every distinct ordinary and peak pair matching all controls and monthly total. Report each profile separately with both window policies. Never rescale mismatched totals or select only a large difference.",
+    "controls": ["suite_edition", "task_revision", "objective_revision", "channel", "unit", "first_offer_rule", "retry_exclusion", "mix", "payload_class", "exception_policy", "utc_month", "resolution_seconds", "window_minutes", "monthly_total"],
+    "limits": "Search order, language, inaccessible annexes and a single issuer can omit relevant definitions. No generalization, implied source existence or completeness."
+  },
+  "eligibility": {
+    "allow": "Public, authorized, already aggregated, non-identifying synthetic schedules only. Count first submission attempts offered to intake. Require explicit zero coverage, loss accounting and reconciliation with the publisher total.",
+    "exclude": ["operational or individual records", "customer or device data", "free text or geographic detail", "batches without a task conversion", "accepted work or completions", "retries", "private or suppressed cells", "extrapolation from annual totals"],
+    "clock": "Complete UTC calendar month, exact minute counts and unambiguous endpoints. No interpolation, time-zone assumption, rounding, downscaling of coarse buckets, hourly averages or windows spanning the horizon.",
+    "withhold": ["missing, overlapping or truncated intervals", "late, dropped, sampled or duplicate arrivals", "ambiguous exposure or collection boundary", "incompatible granularity or clock", "unreconciled totals", "unresolved rights, source identity or correction"],
+    "states": ["unexamined", "unavailable", "ineligible", "untested", "unknown", "ambiguous", "conflicting", "insufficient", "refuted", "withdrawn", "inapplicable"]
+  },
+  "adjacent_predicates": {
+    "identity": ["profile", "task", "unit", "window"],
+    "handle-peak": ["profile", "task", "unit", "window", "monthly", "burst", "seconds"],
+    "accept-observed-demand": ["profile", "task", "unit", "window", "origin", "maximum-hours"]
+  },
+  "limits": {
+    "Task and Measurement bindings": "Local toy units only. No quantified task profile.",
+    "Volume and horizon": "One whole month. No annual conversion.",
+    "Timing, arrivals and seasonality": "Compare minute-grid timing only. No seasonal attribution.",
+    "Burst capacity": "Equal 900-second demand windows only. No capacity evidence.",
+    "Scenario versus observation": "Synthetic origin only. No operational evidence.",
+    "Mix and exception rate": "Hold mix constant. No branch or rate estimate.",
+    "Concurrency and exposure": "No user or overlap inference.",
+    "Payloads and distributions": "Hold payload class constant. No distribution inference.",
+    "Required service levels": "Objective is a matching condition only. No compliance result."
+  },
+  "quantified_task_profile": {
+    "required": {
+      "measurement-index": "quantities, units and measurement rules",
+      "task-index": "unit of work"
+    },
+    "conditional": {
+      "context-index": "population and organization context",
+      "workflow-index": "branch frequencies and repeated steps"
+    }
+  },
+  "examples": {
+    "steady": {
+      "origin": "synthetic", "unit": "first-submission", "month": "2025-02",
+      "resolution_seconds": 60, "window_minutes": 15, "declared_total": 40320,
+      "dropped": 0, "spans": [[0, 40320, 1]]
+    },
+    "inside": {
+      "origin": "synthetic", "unit": "first-submission", "month": "2025-02",
+      "resolution_seconds": 60, "window_minutes": 15, "declared_total": 40320,
+      "dropped": 0, "spans": [[0, 2, 20160], [2, 40320, 0]]
+    },
+    "split": {
+      "origin": "synthetic", "unit": "first-submission", "month": "2025-02",
+      "resolution_seconds": 60, "window_minutes": 15, "declared_total": 40320,
+      "dropped": 0, "spans": [[0, 14, 0], [14, 16, 20160], [16, 40320, 0]]
+    },
+    "separated": {
+      "origin": "synthetic", "unit": "first-submission", "month": "2025-02",
+      "resolution_seconds": 60, "window_minutes": 15, "declared_total": 40320,
+      "dropped": 0, "spans": [[0, 14, 0], [14, 15, 20160], [15, 29, 0], [29, 30, 20160], [30, 40320, 0]]
+    }
+  }
+}
