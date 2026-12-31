@@ -6,6 +6,11 @@ Workload Index is intended to specify how much work, of what mix, must be handle
 
 The [adopted review process](ADOPTION.md) includes executable, synthetic examples for handle-peak, serve-mix, seasonal-surge, substantiate-service-level, accept-observed-demand. The charter below describes intended coverage. Scientific review, qualification and distribution remain open.
 
+[Count approval requests separately from invoices](examples/approval.md).
+Hold the monthly totals fixed, move the renewals by one minute and see
+whether the combined peak still fits. Inspect the Task methods that
+distinguish an initial request from a renewal.
+
 ## Purpose
 
 Specify how much work, of what mix, must be handled under which conditions. This domain merits independent stewardship because its identities, evidence, revisions, and maintenance cadence differ from those of its neighbors. A completed index should let a reader identify the relevant subject, distinguish its variants and conditions, trace its evidence, and understand where the answer is unknown.
